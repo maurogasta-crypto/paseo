@@ -63,8 +63,11 @@ Perfil de Empresa de Google (para salir en Maps) y avisos en portales que enlace
 
 | Archivo | Sello | Qué es |
 |---|---|---|
-| `index.html` | `portada-10` | La portada pública: la **propuesta del lienzo** «Paseo Primero de Mayo — Espacios» (21-nov), pasada entera el 22-nov a pedido de Mauro (convocatoria abierta, dos maneras de ser parte, los espacios con su video general y sus fotos, condiciones, contacto por WhatsApp y la fachada que se propone). Lee el álbum por la API REST, sin SDK ni sesión: los textos generales viven en la página; los espacios, en el álbum. Desde `portada-9`, preparada para los buscadores (ver «Buscadores»). Desde `portada-10` (27-nov), **los espacios no muestran los videos chicos de cada ambiente**: sólo el video general (el recorrido) y las fotos; sigue el video de la entrada en la cabecera (el editor sigue aceptando videos) |
-| `robots.txt` · `sitemap.xml` · `favicon.svg` | — | Para los buscadores: deja leer todo y nombra el sitemap (una sola dirección, el dominio); el ícono de la pestaña y del resultado de Google |
+| `index.html` | `portada-11` | La portada pública: la **propuesta del lienzo** «Paseo Primero de Mayo — Espacios» (21-nov), pasada entera el 22-nov a pedido de Mauro (convocatoria abierta, dos maneras de ser parte, los espacios con su video general y sus fotos, condiciones, contacto por WhatsApp y la fachada que se propone). Lee el álbum por la API REST, sin SDK ni sesión: los textos generales viven en la página; los espacios, en el álbum. Desde `portada-9`, preparada para los buscadores (ver «Buscadores»). Desde `portada-10` (27-nov), **los espacios no muestran los videos chicos de cada ambiente**: sólo el video general (el recorrido) y las fotos; sigue el video de la entrada en la cabecera (el editor sigue aceptando videos) |
+| `alquiler-showroom.html` · `alquiler-oficinas.html` · `alquiler-deposito.html` · `alquiler-salones.html` | `pagina-1` | **Una página por tipo de espacio** (3-dic-2026, para que el buscador las tome por separado y cada anuncio apunte a la suya): título, descripción, h1, canonical, vista previa y datos estructurados propios; el texto fijo (qué es, para qué sirve, dónde queda, cómo se alquila) es de la página y **no lleva m² ni estados**. El video, las fotos, los m², el estado y la descripción salen del álbum (`espacio.js`). Showroom = `s2`; oficinas y coworking = `s4` (primer piso); depósito = `s3` + `entrepiso`; salones = `s5` (piso superior). Misma cabecera, menú y pie en las cuatro (el banco lo comprueba) |
+| `espacio.js` | `espacio-1` | Lo que las páginas por espacio traen del álbum (REST, sin SDK ni sesión, como la portada): qué partes muestra cada una lo dice `data-secciones` de su `<body>`; el visor de fotos y el botón de WhatsApp con el nombre del espacio |
+| `paginas.css` | `paginas-1` | El estilo de la portada sin lo que sólo usa ella (cabecera con foto, cifras, «dos maneras»); si cambia un color o una medida allá, cambia acá a mano |
+| `robots.txt` · `sitemap.xml` · `favicon.svg` | — | Para los buscadores: deja leer todo y nombra el sitemap (la portada y las cuatro páginas por espacio, en el dominio); el ícono de la pestaña y del resultado de Google |
 | `fachada-fondo.jpg` | — | La foto del frente que usaba de fondo la portada 2 a 7; **ya no se usa** (la portada 8 toma la fachada propuesta del álbum) |
 | `admin.html` | `admin-2` | El editor (cada parte tiene «Línea de arriba» y «Área común») |
 | `diagnostico.html` | `diag-1` | Qué anda y qué no; no depende del núcleo |
@@ -72,7 +75,7 @@ Perfil de Empresa de Google (para salir en Maps) y avisos en portales que enlace
 | `nucleo.js` | `nucleo-1` | Lo que comparten las pantallas: errores con causa, el ojo 👁, achicar y subir a Cloudinary |
 | `firebase-init.js` | `init-1` | El único contacto con el SDK de Firebase, cargado diferido |
 | `firestore.rules` | v2 | La plantilla de las reglas (UID como marcadores) |
-| `pruebas.mjs` | — | El banco: `node pruebas.mjs` (33 casos, sin npm ni red; cuatro son de los buscadores) |
+| `pruebas.mjs` | — | El banco: `node pruebas.mjs` (37 casos, sin npm ni red; ocho son de los buscadores y las páginas por espacio) |
 | `.github/workflows/pages.yml` | — | Publica en GitHub Pages en cada push a `main` |
 
 ## La forma del álbum

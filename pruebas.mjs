@@ -121,8 +121,9 @@ prueba("el documento de la API REST se desenvuelve entero", () => {
 });
 
 /* ── El código ── */
-const JS = ["album.js", "nucleo.js", "firebase-init.js", "pruebas.mjs"];
+const JS = ["album.js", "nucleo.js", "firebase-init.js", "espacio.js", "pruebas.mjs"];
 const HTML = ["index.html", "admin.html", "diagnostico.html"];
+const PAGINAS = ["alquiler-showroom.html", "alquiler-oficinas.html", "alquiler-deposito.html", "alquiler-salones.html"];   // una por tipo de espacio; su módulo es espacio.js
 const parsea = (codigo, nombre) => {
   try { execFileSync(process.execPath, ["--input-type=module", "--check"], { input: codigo, stdio: ["pipe", "pipe", "pipe"] }); }
   catch (e) { throw new Error(`${nombre} no parsea como módulo:\n${String(e.stderr).split("\n").slice(0, 4).join("\n")}`); }
@@ -136,7 +137,7 @@ prueba("todo el JavaScript parsea COMO MÓDULO, también el de adentro de los .h
   }
 });
 prueba("sólo firebase-init.js toca gstatic, y diferido (import(), nunca estático)", () => {
-  for (const f of [...JS, ...HTML].filter((x) => x !== "firebase-init.js")) {
+  for (const f of [...JS, ...HTML, ...PAGINAS].filter((x) => x !== "firebase-init.js")) {
     assert.doesNotMatch(leer(f), /gstatic\.com\/firebasejs/, `${f} importa el SDK por su cuenta`);
   }
   const fi = leer("firebase-init.js");
@@ -265,6 +266,60 @@ prueba("ningún archivo trae algo con forma de secreto (api_secret, service acco
 });
 prueba("cargar.html ya no está (pedía la cuenta de Cloudinary a mano)", () => {
   assert.ok(!fs.existsSync(path.join(raiz, "cargar.html")));
+});
+
+/* ── Las páginas por espacio (alquiler-*.html) ── */
+const IDS_ALBUM = ["s2", "s3", "s4", "s5", "entrepiso"];   // las partes del álbum que se alquilan (la portada, «portada», y la galería, «galería», no)
+prueba("páginas por espacio: cada una tiene su título, descripción, h1, canonical y vista previa propios, apuntando al dominio de CNAME", () => {
+  const dom = "https://" + leer("CNAME").trim() + "/", titulos = new Set(), descs = new Set();
+  for (const f of PAGINAS) {
+    const s = leer(f), cab = s.slice(0, s.indexOf("</head>")), url = dom + f;
+    const t = (cab.match(/<title>([^<]+)<\/title>/) || [])[1] || "", d = (cab.match(/<meta name="description" content="([^"]+)"/) || [])[1] || "";
+    assert.match(t, /^Alquiler de [^·]*Montevideo/, f + ": el título dice «Alquiler de … Montevideo»"); assert.ok(t.length <= 90, f + ": título de " + t.length);
+    assert.ok(d.length >= 120 && d.length <= 300 && /Montevideo/.test(d), f + ": descripción de " + d.length);
+    assert.ok(!titulos.has(t) && !descs.has(d), f + ": título o descripción repetidos con otra página"); titulos.add(t); descs.add(d);
+    assert.ok(cab.includes(`<link rel="canonical" href="${url}">`), f + ": canonical a sí misma");
+    assert.ok(cab.includes(`<meta property="og:url" content="${url}">`));
+    assert.ok(A.esMedioNuestro((cab.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || ""), f + ": la vista previa es de NUESTRA cuenta");
+    assert.match(cab, /<meta name="robots" content="index,follow/);
+    assert.equal((s.match(/<h1>/g) || []).length, 1, f + ": un solo h1");
+    const ld = JSON.parse((cab.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1]);
+    const tipos = ld["@graph"].map((x) => x["@type"]); assert.deepEqual(tipos, ["WebPage", "BreadcrumbList", "LocalBusiness"], f);
+    assert.equal(ld["@graph"][0].url, url);
+  }
+});
+prueba("páginas por espacio: el texto fijo no lleva m² ni estados (eso sale del álbum); los medios salen del álbum, no están escritos en la página", () => {
+  for (const f of PAGINAS) {
+    const s = leer(f), cuerpo = s.slice(s.indexOf("<body"));
+    assert.doesNotMatch(cuerpo.replace(/<[^>]+>/g, " "), /\d+\s?m²|\bdisponible\b|\breservado\b|\balquilado\b/i, f + ": un número o un estado fijo se desfasa del álbum");
+    assert.doesNotMatch(cuerpo, /res\.cloudinary\.com\/[a-z0-9]+\/(image|video)\/upload\//, f + ": medio fijo en la página");
+    assert.doesNotMatch(cuerpo, /wa\.me\/\d/, f + ": el número sale del álbum");
+    assert.match(s, /<script type="module" src="espacio\.js"><\/script>/); assert.doesNotMatch(s, /nucleo\.js|cargarFirebase/);
+    const ids = (s.match(/<body data-secciones="([^"]+)"/) || [])[1].split(",");
+    assert.ok(ids.length && ids.every((x) => IDS_ALBUM.includes(x)), f + ": partes del álbum que no existen: " + ids);
+  }
+  assert.doesNotMatch(leer("espacio.js"), /nucleo\.js|cargarFirebase/, "espacio.js lee por REST, como la portada");
+  assert.match(leer("espacio.js"), /firestore\.googleapis\.com\/v1\/projects/);
+});
+prueba("páginas por espacio: están en el sitemap, tienen su estilo, y la portada enlaza a cada una desde la parte del álbum que le toca", () => {
+  const dom = "https://" + leer("CNAME").trim() + "/", mapa = leer("sitemap.xml"), portada = leer("index.html");
+  assert.ok(fs.existsSync(path.join(raiz, "paginas.css")));
+  const porId = Object.fromEntries([...portada.match(/const PAGINA = \{([^}]+)\}/)[1].matchAll(/(\w+): "([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  for (const f of PAGINAS) {
+    assert.ok(mapa.includes(`<loc>${dom}${f}</loc>`), f + " no está en el sitemap");
+    assert.match(leer(f), /<link rel="stylesheet" href="paginas\.css">/);
+    assert.match(portada, new RegExp(`href="${f.replace(".", "\\.")}">Ver `), "la portada no enlaza a " + f);
+    const ids = leer(f).match(/<body data-secciones="([^"]+)"/)[1].split(",");
+    ids.forEach((id) => assert.equal(porId[id], f, `la portada manda la parte «${id}» a ${porId[id]}, y es de ${f}`));
+  }
+  assert.deepEqual(Object.keys(porId).sort(), IDS_ALBUM.slice().sort(), "toda parte que se alquila tiene su página");
+});
+prueba("páginas por espacio: la misma cabecera, menú y pie en las cuatro (se cambian juntas)", () => {
+  const trozo = (f, desde, hasta) => { const s = leer(f); return s.slice(s.indexOf(desde), s.indexOf(hasta)).replace(/ aria-current="page"/g, ""); };
+  for (const [d, h] of [["<nav", "</nav>"], ["<section id=\"contacto\">", "</footer>"], ["<div id=\"visor\"", "</body>"]]) {
+    const base = trozo(PAGINAS[0], d, h); assert.ok(base.length > 100);
+    for (const f of PAGINAS.slice(1)) assert.equal(trozo(f, d, h), base, `${f}: ${d} distinto del de ${PAGINAS[0]}`);
+  }
 });
 
 console.log(`\n  ${pasadas} pasadas, ${fallidas} fallidas\n`);

@@ -60,7 +60,9 @@
 }
 </script>
 <!--
-  index.html — La PORTADA PÚBLICA del paseo. Sello: portada-10 (27-nov-2026)
+  index.html — La PORTADA PÚBLICA del paseo. Sello: portada-11 (3-dic-2026)
+  · portada-11: enlaza a la página propia de cada espacio (alquiler-showroom, -oficinas, -deposito y -salones .html: el buscador las toma por separado y
+    cada anuncio puede apuntar a la suya), desde «Qué se puede alquilar» y desde cada espacio. El resto, igual.
   · portada-10: se sacan los videos chicos de cada ambiente dentro de cada espacio
     (pedido de Mauro, 27-nov: meten ruido). Cada espacio muestra su video general
     (el recorrido), después sus fotos; sigue el video de la entrada en la cabecera.
@@ -355,11 +357,11 @@
   <h2>Qué se puede alquilar</h2>
   <p class="bajada">En el Paseo Primero de Mayo, sobre la avenida General Flores, frente a la plaza Primero de Mayo y a media cuadra del Palacio Legislativo, en Montevideo. Cada espacio se alquila solo o junto con otros, y se puede compartir.</p>
   <div class="grilla">
-    <div><h3>Oficinas y despachos</h3><p>Oficinas, salas y despachos privados en el primer piso, alrededor de un hall de recepción, con balcón a la plaza, cocina y baños. Una oficina sola o varias juntas.</p></div>
-    <div><h3>Coworking</h3><p>El primer piso se puede compartir entre profesionales o armar como coworking: escritorios, salas de reunión y áreas comunes en un mismo lugar.</p></div>
-    <div><h3>Local comercial · showroom</h3><p>Un local vidriado a la calle, con doble altura y vidrieras a dos frentes, sobre la galería de entrada: para comercio, exhibición o atención al público.</p></div>
-    <div><h3>Depósito</h3><p>Un depósito en planta baja, al fondo de la galería, con baño y vestuario, y un depósito de entrepiso en el primer piso. También sirven de taller o gimnasio.</p></div>
-    <div><h3>Salones para talleres y clases</h3><p>Salones amplios y luminosos en el piso superior, con ventanales sobre la plaza: para estudios, talleres, salas de clase o equipos que necesitan metros.</p></div>
+    <div><h3>Oficinas y despachos</h3><p>Oficinas, salas y despachos privados en el primer piso, alrededor de un hall de recepción, con balcón a la plaza, cocina y baños. Una oficina sola o varias juntas.</p><p><a href="alquiler-oficinas.html">Ver oficinas y coworking →</a></p></div>
+    <div><h3>Coworking</h3><p>El primer piso se puede compartir entre profesionales o armar como coworking: escritorios, salas de reunión y áreas comunes en un mismo lugar.</p><p><a href="alquiler-oficinas.html">Ver el primer piso →</a></p></div>
+    <div><h3>Local comercial · showroom</h3><p>Un local vidriado a la calle, con doble altura y vidrieras a dos frentes, sobre la galería de entrada: para comercio, exhibición o atención al público.</p><p><a href="alquiler-showroom.html">Ver el showroom →</a></p></div>
+    <div><h3>Depósito</h3><p>Un depósito en planta baja, al fondo de la galería, con baño y vestuario, y un depósito de entrepiso en el primer piso. También sirven de taller o gimnasio.</p><p><a href="alquiler-deposito.html">Ver los depósitos →</a></p></div>
+    <div><h3>Salones para talleres y clases</h3><p>Salones amplios y luminosos en el piso superior, con ventanales sobre la plaza: para estudios, talleres, salas de clase o equipos que necesitan metros.</p><p><a href="alquiler-salones.html">Ver los salones →</a></p></div>
     <div><h3>Trato directo con el dueño</h3><p>Sin inmobiliaria ni intermediarios: garantías como en cualquier alquiler, gastos comunes básicos y plazos que se conversan. Se coordina la visita por WhatsApp.</p></div>
   </div>
 </section>
@@ -417,7 +419,7 @@
 import * as A from "./album.js";
 import { firebaseConfig } from "./firebase-init.js";
 
-const VERSION = "portada-10";
+const VERSION = "portada-11";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 $("sello").textContent = VERSION + " · " + A.VERSION;
@@ -455,6 +457,8 @@ $("visor").addEventListener("touchend", (e) => {
 
 /* ── Lo que sale del álbum ── */
 // El texto alternativo de una foto: su título, y si no tiene, el espacio y el lugar (lo leen los buscadores y los lectores de pantalla)
+/* La página propia de cada espacio (alquiler-*.html), para el buscador y para quien quiere ver sólo ése. Las claves son los ids de album.js. */
+const PAGINA = { s2: "alquiler-showroom.html", s4: "alquiler-oficinas.html", s3: "alquiler-deposito.html", entrepiso: "alquiler-deposito.html", s5: "alquiler-salones.html" };
 const altDe = (m, s, i) => m.titulo || `${s.nombre}${s.ubicacion ? " (" + s.ubicacion + ")" : ""} · Paseo Primero de Mayo, foto ${i + 1}`;
 
 const video = (m, etiqueta) => `<video src="${esc(A.grande(m))}" poster="${esc(A.tapa(m, 540))}" preload="none" playsinline controls aria-label="${esc(etiqueta || m.titulo || "Video")}"></video>`;
@@ -499,6 +503,7 @@ function pintar(a) {
     const p = A.partesDe(a, s.id);
     const sup = !s.comun ? A.superficieTexto(s) : "";
     const datos = [sup ? `<span>${esc(sup)}</span>` : "", !s.comun && s.estado ? `<span class="estado ${esc(s.estado)}">${esc(A.ESTADOS[s.estado])}</span>` : "",
+      PAGINA[s.id] ? `<a class="consultar" href="${PAGINA[s.id]}">Ver la página de este espacio →</a>` : "",
       !s.comun && wa && s.estado !== "alquilado" ? `<a class="consultar" href="${esc(enlace(`Hola, me interesa «${s.nombre}» del Paseo Primero de Mayo.`))}" target="_blank" rel="noopener">Consultar por este espacio →</a>` : ""].filter(Boolean).join("");
     // A la izquierda: el video general (el recorrido); si no hay, la primera foto, alta
     const lado = p.recorrido
