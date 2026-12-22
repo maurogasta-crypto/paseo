@@ -179,14 +179,14 @@ prueba("whatsapp: un celular uruguayo como se marca acá pasa a 598; si no hay n
   assert.equal(A.whatsapp(""), "");
 });
 prueba("tapa y alta: sólo de nuestra cuenta, verticales y del tipo que corresponde", () => {
-  assert.match(A.tapa({ tipo: "video", url: URL_V }, 540), /\/video\/upload\/so_1,w_540,h_960,c_fill,q_auto\/v1\/paseo\/b\.jpg$/);
+  assert.match(A.tapa({ tipo: "video", url: URL_V }, 540), /\/video\/upload\/so_50p,w_540,h_960,c_fill,q_auto\/v1\/paseo\/b\.jpg$/);
   assert.equal(A.tapa({ tipo: "foto", url: URL_F }), "");
   assert.equal(A.tapa({ tipo: "video", url: "https://otro.com/x.mp4" }), "");
   assert.match(A.alta({ tipo: "foto", url: URL_F }, 540), /w_540,h_960,c_fill/);
 });
 prueba("la portada saca los espacios del álbum y no inventa contacto ni medios ajenos", () => {
   const s = leer("index.html");
-  assert.match(s, /A\.partesDe\(a, s\.id\)/); assert.match(s, /A\.whatsapp\(a\.contacto\)/);
+  assert.match(s, /espacioHTML\(a, s,/); assert.match(leer("vistas.js"), /A\.partesDe\(a, s\.id\)/); assert.match(s, /A\.whatsapp\(a\.contacto\)/);
   assert.doesNotMatch(s, /wa\.me\/\d/, "el número no se escribe en la página: sale del álbum");
   assert.doesNotMatch(s, /res\.cloudinary\.com\/[a-z0-9]+\/(image|video)\/upload\/v\d/, "ningún medio fijo en la página");
 });
@@ -221,7 +221,7 @@ prueba("buscadores: «Qué se puede alquilar» es texto fijo y genérico (sin m�
   assert.ok(sec, "falta la sección fija");
   for (const p of ["Oficinas", "Coworking", "Local comercial", "Depósito", "Salones"]) assert.ok(sec.includes(p), p);
   assert.doesNotMatch(sec, /m²|\bdisponible\b|\balquilado\b|\$|USD|UYU/i);
-  assert.match(s, /alt="\$\{esc\(altDe\(/, "las fotos llevan texto alternativo aunque no tengan título");
+  assert.match(leer("vistas.js"), /alt="\$\{esc\(altDe\(/, "las fotos llevan texto alternativo aunque no tengan título");
 });
 prueba("buscadores: robots.txt deja leer todo y nombra el sitemap; el editor y el diagnóstico piden noindex", () => {
   const dom = "https://" + leer("CNAME").trim() + "/";
@@ -234,8 +234,27 @@ prueba("buscadores: robots.txt deja leer todo y nombra el sitemap; el editor y e
   assert.doesNotMatch(m, /admin|diagnostico/);
   for (const f of ["admin.html", "diagnostico.html"]) assert.match(leer(f), /<meta name="robots" content="noindex,nofollow">/, f);
 });
+prueba("el visor y la tarjeta de un espacio viven en vistas.js y en ningún otro lado", () => {
+  for (const f of ["index.html", "espacio.js"]) {
+    assert.match(leer(f), /from "\.\/vistas\.js"/, f);
+    assert.doesNotMatch(leer(f), /touchstart|class="espacio"/, f + " tiene una copia");
+  }
+  assert.doesNotMatch(leer("vistas.js"), /nucleo\.js|firebase-init|wa\.me\/\d/);
+  assert.match(leer("vistas.js"), /A\.portadaDe\(a, s\.id\)/, "la ☆ del editor es la tapa del espacio");
+});
+prueba("se puede consultar aunque la base no conteste: el WhatsApp de respaldo sale de los datos estructurados", () => {
+  for (const f of ["index.html", "espacio.js"]) assert.match(leer(f), /waDeLaPagina\(\)/, f);
+  for (const f of ["index.html", ...PAGINAS]) {
+    const ld = JSON.parse((leer(f).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1]);
+    assert.equal(A.whatsapp(ld["@graph"].find((x) => x["@type"] === "LocalBusiness").telephone), "59899696333", f);
+  }
+  for (const f of ["index.html", "paginas.css"]) assert.match(leer(f), /\[hidden\] \{ display:none !important; \}/, f + ": sin esa regla un display le gana a hidden");
+});
+prueba("en el celular hay menú, en la portada y en las cuatro páginas", () => {
+  for (const f of ["index.html", ...PAGINAS]) assert.match(leer(f), /<details>\s*<summary aria-label="Menú">/, f);
+});
 prueba("cada archivo con lógica lleva su sello", () => {
-  for (const f of ["album.js", "nucleo.js", "firebase-init.js", ...HTML]) assert.match(leer(f), /Sello:\s*[a-z]+-\d+/, f);
+  for (const f of ["album.js", "nucleo.js", "firebase-init.js", "vistas.js", "espacio.js", ...HTML]) assert.match(leer(f), /Sello:\s*[a-z]+-\d+/, f);
 });
 prueba("el editor no decide por rol ni guarda el álbum entero en cada cambio", () => {
   const s = leer("admin.html");

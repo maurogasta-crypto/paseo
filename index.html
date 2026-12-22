@@ -60,7 +60,11 @@
 }
 </script>
 <!--
-  index.html — La PORTADA PÚBLICA del paseo. Sello: portada-11 (3-dic-2026)
+  index.html — La PORTADA PÚBLICA del paseo. Sello: portada-12 (22-dic-2026)
+  · portada-12: revisión de estética y de funcionamiento (pedido de Mauro). Menú en el celular (antes no había ninguno), en una sola línea; el nombre de
+    cada espacio antes de su video; la tapa del video es la foto ☆ del editor (o la primera); botones en vez de enlaces chicos; aire entre espacios; el
+    WhatsApp anda aunque la base no conteste (el número de los datos estructurados; el del álbum manda cuando llega); «atrás» cierra la foto ampliada. El visor y la
+    tarjeta de cada espacio viven en vistas.js, compartidos con las páginas por espacio.
   · portada-11: enlaza a la página propia de cada espacio (alquiler-showroom, -oficinas, -deposito y -salones .html: el buscador las toma por separado y
     cada anuncio puede apuntar a la suya), desde «Qué se puede alquilar» y desde cada espacio. El resto, igual.
   · portada-10: se sacan los videos chicos de cada ambiente dentro de cada espacio
@@ -102,6 +106,7 @@
           --gris:#3A3732; --gris2:#5F5A52; --linea:#D9D4CA; --noche:#101213;
           --serif:Fraunces,Georgia,"Times New Roman",serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   * { box-sizing:border-box; }
+  [hidden] { display:none !important; } /* sin esto, un display:flex le gana al atributo hidden */
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--papel); color:var(--tinta); font-family:var(--sans); -webkit-text-size-adjust:100%; }
   a { color:var(--verde); } a:hover { color:var(--verde2); }
@@ -122,7 +127,24 @@
   .links a { color:#D9D4CA; text-decoration:none; padding:10px 0; }
   .links a:hover { color:#fff; }
   .links a.cta { color:var(--tinta); background:var(--oro); padding:10px 16px; border-radius:2px; font-weight:600; }
-  @media (max-width:640px) { .links a:not(.cta) { display:none; } }
+  .links a.cta:hover { color:var(--tinta); filter:brightness(1.06); }
+  .links a[aria-current] { color:var(--menta); }
+  nav.menu details { display:none; }
+  nav.menu summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:center; width:44px; height:44px; border:1.5px solid #4A4E50; border-radius:2px; }
+  nav.menu summary::-webkit-details-marker { display:none; }
+  .panel { position:absolute; left:0; right:0; top:100%; background:var(--tinta); border-top:1px solid #2A2D2F; padding:8px max(20px, env(safe-area-inset-left)) 16px; display:flex; flex-direction:column; box-shadow:0 16px 24px rgba(0,0,0,.3); }
+  .panel a { color:#D9D4CA; text-decoration:none; font-size:17px; font-weight:500; padding:13px 0; border-bottom:1px solid #2A2D2F; }
+  .panel a:last-child { border-bottom:0; }
+  .panel a[aria-current] { color:var(--menta); }
+  /* Celular y tableta: una sola línea con el nombre, «Coordinar visita» y el menú */
+  @media (max-width:900px) {
+    nav.menu .cont { flex-wrap:nowrap; gap:12px; }
+    .links { margin-left:auto; flex-wrap:nowrap; }
+    .links a:not(.cta) { display:none; }
+    .links a.cta { padding:0 16px; min-height:44px; display:inline-flex; align-items:center; white-space:nowrap; }
+    nav.menu details { display:block; }
+  }
+  @media (max-width:480px) { .marca { font-size:17px; line-height:1.15; } .marca span { display:block; } }
 
   /* Portada */
   header.hero { position:relative; overflow:hidden; background:var(--tinta); color:var(--papel); }
@@ -135,13 +157,15 @@
   .hero .cont { position:relative; padding-top:64px; padding-bottom:88px; min-height:600px; display:flex; flex-wrap:wrap; gap:36px; align-items:flex-end; justify-content:space-between; }
   .hero .caja { flex:0 1 620px; min-width:0; background:rgba(23,25,26,.86); border-radius:4px; padding:36px 32px; display:flex; flex-direction:column; gap:22px; }
   .pill { margin:0; display:inline-flex; align-self:flex-start; align-items:center; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta); background:var(--menta); padding:8px 14px; border-radius:999px; }
-  .hero h1 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(46px,7vw,92px); line-height:.95; letter-spacing:-.015em; }
+  .hero h1 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(40px,6vw,70px); line-height:1; letter-spacing:-.015em; }
   .hero h1 span { color:var(--menta); }
   .hero .lugar { margin:0; font-size:15px; line-height:1.5; font-weight:600; color:var(--menta); }
   .hero .desc { margin:0; font-size:19px; line-height:1.55; color:#D9D4CA; }
   .botones { display:flex; flex-wrap:wrap; gap:12px; }
   .b { display:inline-flex; align-items:center; min-height:52px; padding:0 26px; text-decoration:none; font-weight:700; font-size:16px; border-radius:2px; }
   .b.oro { background:var(--oro); color:var(--tinta); } .b.oro:hover { color:var(--tinta); filter:brightness(1.06); }
+  .b.verde { border:1.5px solid var(--verde); color:var(--verde); } .b.verde:hover { background:var(--verde); color:var(--papel); }
+  .b.chico { min-height:46px; padding:0 18px; font-size:15px; }
   .b.borde { border:1.5px solid var(--menta); color:var(--menta); font-weight:600; } .b.borde:hover { color:#fff; border-color:#fff; }
   .hero .video { flex:0 1 220px; min-width:160px; margin-left:auto; display:flex; flex-direction:column; gap:8px; }
   .hero .video .marco { border:4px solid var(--tinta); border-radius:6px; overflow:hidden; background:var(--tinta); }
@@ -186,23 +210,30 @@
   .chips { display:flex; flex-wrap:wrap; gap:10px; }
   .chip { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1.5px solid var(--verde); border-radius:999px; color:var(--verde); text-decoration:none; font-weight:600; font-size:14px; }
   .chip:hover { background:var(--verde); color:var(--papel); }
-  .espacio { display:flex; flex-direction:column; gap:28px; padding-top:56px; border-top:1px solid var(--linea); scroll-margin-top:80px; }
-  .espacio .fila { display:flex; flex-wrap:wrap; gap:40px; align-items:flex-start; }
-  .espacio .lado { flex:1 1 240px; max-width:320px; }
+  .espacio { padding-top:56px; padding-bottom:56px; border-top:1px solid var(--linea); scroll-margin-top:72px; }
+  .espacio:last-child { padding-bottom:24px; }
+  .espacio .fila { display:grid; grid-template-columns:minmax(220px,280px) minmax(0,1fr); grid-template-areas:"lado tit" "lado cuerpo"; grid-template-rows:auto 1fr; column-gap:44px; row-gap:16px; align-items:start; }
+  .espacio .fila.sin-lado { grid-template-columns:minmax(0,1fr); grid-template-areas:"tit" "cuerpo"; }
+  .espacio .tit { grid-area:tit; display:flex; flex-direction:column; gap:12px; }
+  .espacio .lado { grid-area:lado; }
   .espacio .lado video, .espacio .lado .alta img { width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:4px; display:block; }
   .espacio .lado .pie { margin:10px 0 0; font-size:13px; color:var(--gris2); }
-  .espacio .lado .alta { width:100%; }
-  .espacio .cuerpo { flex:999 1 420px; min-width:0; display:flex; flex-direction:column; gap:16px; }
+  .espacio .cuerpo { grid-area:cuerpo; min-width:0; display:flex; flex-direction:column; gap:18px; }
   .espacio .eti { color:var(--verde); }
-  .espacio h3 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(36px,5vw,48px); line-height:1; }
+  .espacio .nombre { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(34px,5vw,48px); line-height:1.03; }
   .espacio .texto { margin:0; font-size:17px; line-height:1.65; color:var(--gris); max-width:40rem; white-space:pre-line; }
-  .espacio .datos { margin:0; font-size:14px; font-weight:600; color:var(--gris2); display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+  .espacio .datos { margin:0; font-size:17px; font-weight:600; color:var(--gris); display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+  @media (max-width:640px) {
+    .espacio .fila { grid-template-columns:minmax(0,1fr); grid-template-areas:"tit" "lado" "cuerpo"; row-gap:20px; }
+    .espacio .lado .alta img { aspect-ratio:4/5; }
+    .espacio .botones .b { flex:1 1 100%; justify-content:center; }
+    .pill { font-size:12px; letter-spacing:.08em; border-radius:18px; line-height:1.35; }
+  }
   .estado { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
   .estado.disponible { background:#DCEFE4; color:var(--verde2); }
   .estado.reservado { background:#F6E3C2; color:var(--oro2); }
   .estado.alquilado { background:#EAD3CF; color:#7A2E22; }
-  .consultar { font-size:14px; font-weight:600; }
-  .fotos { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; margin-top:6px; }
+  .fotos { display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:8px; }
   .thumb { display:block; padding:0; border:0; background:none; cursor:zoom-in; border-radius:3px; overflow:hidden; width:100%; }
   .thumb img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .35s ease; }
   .thumb:hover img { transform:scale(1.04); }
@@ -217,6 +248,23 @@
   .condiciones .grilla > div { border-top:3px solid var(--tinta); padding-top:22px; display:flex; flex-direction:column; gap:10px; }
   .condiciones h3 { margin:0; font-size:20px; font-weight:700; }
   .condiciones p { margin:0; font-size:16px; line-height:1.65; color:var(--gris); }
+
+  .alquilar h3 + p { flex:1; }
+  .alquilar .grilla a { display:inline-block; padding:10px 0; font-weight:600; }
+  @media (min-width:900px) { .alquilar .grilla { grid-template-columns:repeat(3,1fr); } }
+  .bloque, #participar, #espacios, .condiciones, #contacto { scroll-margin-top:60px; }
+  @media (max-width:640px) {
+    .hero .cont { padding-top:32px; padding-bottom:48px; min-height:0; }
+    .hero .caja { padding:28px 22px; }
+    .cifras .cont { grid-template-columns:1fr 1fr; }
+    .bloque { padding-top:64px; padding-bottom:56px; gap:32px; }
+    #participar .cont { padding-top:64px; padding-bottom:64px; }
+    .opcion { padding:26px 22px; } .opcion h3 { font-size:30px; }
+    #espacios { padding-top:64px; padding-bottom:16px; }
+    .condiciones { padding-top:56px; padding-bottom:64px; } .alquilar { padding-bottom:8px; }
+    #contacto .cont { padding-top:64px; padding-bottom:64px; }
+    footer .cont img { flex-basis:100%; width:100%; aspect-ratio:4/3; object-position:50% 20%; }
+  }
 
   /* Contacto */
   #contacto { background:var(--tinta); color:var(--papel); }
@@ -265,6 +313,10 @@
       <a href="#condiciones">Condiciones</a>
       <a class="cta" href="#contacto">Coordinar visita</a>
     </div>
+    <details>
+      <summary aria-label="Menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="panel"><a href="#espacios">Espacios</a><a href="#alquilar">Qué se alquila</a><a href="#juntos">La propuesta</a><a href="#participar">Cómo ser parte</a><a href="#condiciones">Condiciones</a></div>
+    </details>
   </div>
 </nav>
 
@@ -417,55 +469,23 @@
 
 <script type="module">
 import * as A from "./album.js";
+import { espacioHTML, conectar, waDeLaPagina, ponerWa, esc, VERSION as V_VISTAS } from "./vistas.js";
 import { firebaseConfig } from "./firebase-init.js";
 
-const VERSION = "portada-11";
+const VERSION = "portada-12";
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-$("sello").textContent = VERSION + " · " + A.VERSION;
+$("sello").textContent = [VERSION, V_VISTAS, A.VERSION].join(" · ");
 const sinMovimiento = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-/* ── El visor de fotos ── */
-let lista = [], pos = 0, volverA = null;
-function abrir(fotos, i) {
-  lista = fotos; pos = i; volverA = document.activeElement; pintarVisor();
-  $("visor").classList.add("abierto"); document.body.style.overflow = "hidden"; $("vCerrar").focus();
-}
-function cerrar() {
-  $("visor").classList.remove("abierto"); $("vImg").removeAttribute("src"); document.body.style.overflow = "";
-  if (volverA && volverA.focus) volverA.focus();
-}
-function pintarVisor() {
-  const m = lista[pos];
-  $("vImg").src = A.grande(m); $("vImg").alt = m.titulo || `Foto ${pos + 1}`;
-  $("vNum").textContent = lista.length > 1 ? `${pos + 1} / ${lista.length}` : "";
-  $("vAnt").hidden = $("vSig").hidden = lista.length < 2;
-}
-const mover = (p) => { if (lista.length > 1) { pos = (pos + p + lista.length) % lista.length; pintarVisor(); } };
-$("vCerrar").onclick = cerrar; $("vAnt").onclick = () => mover(-1); $("vSig").onclick = () => mover(1);
-$("visor").addEventListener("click", (e) => { if (e.target.id === "visor") cerrar(); });
-document.addEventListener("keydown", (e) => {
-  if (!$("visor").classList.contains("abierto")) return;
-  if (e.key === "Escape") cerrar(); else if (e.key === "ArrowLeft") mover(-1); else if (e.key === "ArrowRight") mover(1);
-});
-let x0 = null;
-$("visor").addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-$("visor").addEventListener("touchend", (e) => {
-  if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
-  if (Math.abs(dx) > 50) mover(dx < 0 ? 1 : -1);
-});
+const VISITA = "Hola, quiero coordinar una visita al Paseo Primero de Mayo.";
+ponerWa($("wa"), waDeLaPagina(), VISITA); // de entrada; cuando llega el álbum, manda su contacto
 
 /* ── Lo que sale del álbum ── */
-// El texto alternativo de una foto: su título, y si no tiene, el espacio y el lugar (lo leen los buscadores y los lectores de pantalla)
 /* La página propia de cada espacio (alquiler-*.html), para el buscador y para quien quiere ver sólo ése. Las claves son los ids de album.js. */
 const PAGINA = { s2: "alquiler-showroom.html", s4: "alquiler-oficinas.html", s3: "alquiler-deposito.html", entrepiso: "alquiler-deposito.html", s5: "alquiler-salones.html" };
-const altDe = (m, s, i) => m.titulo || `${s.nombre}${s.ubicacion ? " (" + s.ubicacion + ")" : ""} · Paseo Primero de Mayo, foto ${i + 1}`;
-
-const video = (m, etiqueta) => `<video src="${esc(A.grande(m))}" poster="${esc(A.tapa(m, 540))}" preload="none" playsinline controls aria-label="${esc(etiqueta || m.titulo || "Video")}"></video>`;
 
 function pintar(a) {
   const wa = A.whatsapp(a.contacto);
-  const enlace = (texto) => wa ? `https://wa.me/${wa}?text=${encodeURIComponent(texto)}` : "";
   if (a.subtitulo) $("convocatoria").textContent = a.subtitulo;
   if (a.descripcion) $("desc").textContent = a.descripcion;
 
@@ -485,9 +505,7 @@ function pintar(a) {
   }
 
   // Contacto
-  if (wa) {
-    $("wa").href = enlace("Hola, quiero coordinar una visita al Paseo Primero de Mayo."); $("wa").hidden = false;
-  }
+  ponerWa($("wa"), wa, VISITA);
   $("contactoTxt").textContent = a.contacto || "";
 
   // Los espacios
@@ -499,32 +517,8 @@ function pintar(a) {
   if (!secs.length) { $("lista").innerHTML = `<p class="vacio">Todavía no hay espacios publicados.</p>`; return; }
 
   $("chips").innerHTML = secs.map((s) => `<a class="chip" href="#e-${esc(s.id)}">${esc(s.nombre)}</a>`).join("");
-  $("lista").innerHTML = secs.map((s) => {
-    const p = A.partesDe(a, s.id);
-    const sup = !s.comun ? A.superficieTexto(s) : "";
-    const datos = [sup ? `<span>${esc(sup)}</span>` : "", !s.comun && s.estado ? `<span class="estado ${esc(s.estado)}">${esc(A.ESTADOS[s.estado])}</span>` : "",
-      PAGINA[s.id] ? `<a class="consultar" href="${PAGINA[s.id]}">Ver la página de este espacio →</a>` : "",
-      !s.comun && wa && s.estado !== "alquilado" ? `<a class="consultar" href="${esc(enlace(`Hola, me interesa «${s.nombre}» del Paseo Primero de Mayo.`))}" target="_blank" rel="noopener">Consultar por este espacio →</a>` : ""].filter(Boolean).join("");
-    // A la izquierda: el video general (el recorrido); si no hay, la primera foto, alta
-    const lado = p.recorrido
-      ? `<div class="lado">${video(p.recorrido, `${p.recorrido.titulo || "Video"} · ${s.nombre}`)}${p.recorrido.titulo ? `<p class="pie">${esc(p.recorrido.titulo)}</p>` : ""}</div>`
-      : p.fotos.length ? `<div class="lado"><button class="thumb alta" type="button" data-s="${esc(s.id)}" data-i="0" aria-label="Ampliar foto de ${esc(s.nombre)}"><img src="${esc(A.alta(p.fotos[0], 540))}" alt="${esc(altDe(p.fotos[0], s, 0))}" loading="lazy"></button></div>` : "";
-    const fotos = p.fotos.length ? `<div class="fotos">${p.fotos.map((m, i) => `<button class="thumb" type="button" data-s="${esc(s.id)}" data-i="${i}" aria-label="Ampliar foto ${i + 1} de ${esc(s.nombre)}"><img src="${esc(A.mini(m, 480))}" alt="${esc(altDe(m, s, i))}" loading="lazy"></button>`).join("")}</div>` : "";
-    return `<section class="espacio" id="e-${esc(s.id)}">
-      <div class="fila">${lado}
-        <div class="cuerpo">
-          ${s.ubicacion ? `<p class="eti">${esc(s.ubicacion)}</p>` : ""}
-          <h3>${esc(s.nombre)}</h3>
-          ${s.descripcion ? `<p class="texto">${esc(s.descripcion)}</p>` : ""}
-          ${datos ? `<p class="datos">${datos}</p>` : ""}
-          ${fotos}
-        </div>
-      </div>
-    </section>`;
-  }).join("");
-  $("lista").querySelectorAll("button[data-s]").forEach((b) => b.addEventListener("click", () => abrir(A.partesDe(a, b.dataset.s).fotos, Number(b.dataset.i))));
-  // Un video a la vez: el que arranca para a los demás (la entrada sigue, sin sonido)
-  $("lista").addEventListener("play", (e) => { document.querySelectorAll("#lista video").forEach((v) => { if (v !== e.target) v.pause(); }); }, true);
+  $("lista").innerHTML = secs.map((s) => espacioHTML(a, s, { wa, pagina: PAGINA[s.id] || "" })).join("");
+  conectar(a, $("lista"));
 }
 
 async function cargar() {

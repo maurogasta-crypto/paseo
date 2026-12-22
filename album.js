@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // album.js — La forma del álbum del local y todo lo que se calcula de ella.
-// Sello: album-2 (22-nov-2026)
+// Sello: album-3 (22-dic-2026)
 //
 // No toca el navegador ni Firebase: lo importan la portada (index.html), el
 // editor (admin.html) y el banco (pruebas.mjs), que corre con `node` a secas.
@@ -32,11 +32,14 @@
 // Espacios». Una parte de antes, sin esos campos, se lee igual (ubicacion "",
 // comun false).
 //
+// album-3 (22-dic-2026): la tapa vertical de un video sale de la MITAD (so_50p) y
+// no del segundo 1, que en estos recorridos sale oscuro o movido.
+//
 // La miniatura NO se guarda: sale de la URL (`mini`). Un derivado guardado es
 // un dato que se puede contradecir con su fuente.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const VERSION = "album-2";
+export const VERSION = "album-3";
 
 /* La cuenta de Cloudinary del paseo. Público por diseño, igual que la config
    de Firebase: el nombre de la cuenta y un preset SIN firma no abren nada; el
@@ -202,7 +205,7 @@ export function whatsapp(contacto) {
    recortada vertical, para la parte que no tiene video (el depósito). */
 export function tapa(m, ancho = 540) {
   if (!m || !esMedioNuestro(m.url) || m.tipo !== "video") return "";
-  return m.url.replace("/video/upload/", `/video/upload/so_1,w_${ancho},h_${Math.round(ancho * 16 / 9)},c_fill,q_auto/`).replace(/\.[a-z0-9]+$/i, ".jpg");
+  return m.url.replace("/video/upload/", `/video/upload/so_50p,w_${ancho},h_${Math.round(ancho * 16 / 9)},c_fill,q_auto/`).replace(/\.[a-z0-9]+$/i, ".jpg");
 }
 export function alta(m, ancho = 540) {
   if (!m || !esMedioNuestro(m.url) || m.tipo !== "foto") return "";
