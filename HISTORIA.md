@@ -181,3 +181,8 @@ Mauro buscaba «paseo primero de mayo» y «alquiler Montevideo» y el sitio no 
 ## 22-dic-2026: revisión de estética y de funcionamiento (pedido de Mauro)
 
 Se miró el sitio publicado en celular, tableta y computadora. **Funcionamiento:** (1) en el celular no había menú: los enlaces se escondían y no quedaba nada en su lugar; (2) la ☆ del editor («la que representa a esta parte») no cambiaba nada en el sitio; (3) un `display:flex` le ganaba al atributo `hidden`, así que con la base caída el botón de WhatsApp se veía pero no llevaba a ningún lado; (4) «atrás» con una foto ampliada se iba del sitio; (5) un enlace `#e-s5` no llegaba, porque el espacio no existe hasta que baja el álbum; (6) una dirección mala mostraba el 404 de GitHub, en inglés. **Estética:** las tapas de los videos (siempre el segundo 1) salían negras o movidas; el video aparecía antes que el nombre del espacio; «Consultar» era un enlace de 17 px de alto; las líneas entre espacios tocaban las fotos; el titular se partía mal. **El número de WhatsApp sigue sin escribirse en los enlaces de las páginas** (regla del banco): el de respaldo se lee de los datos estructurados. **`scrollRestoration`** queda en «manual» mientras la foto está abierta: si la dirección tiene un `#`, «atrás» movía la página hasta ahí. Banco: 37 → 40 casos.
+
+## 23-dic-2026 — reglas v3: la sonda
+
+Mauro, 23-dic-2026: el panel muestra qué bases tienen reglas para actualizar, y a esta base no le podía preguntar qué versión tiene («Haz todos»). Se
+agregó `_reglas/{v}`, que no tiene documentos: contesta si ESE texto está publicado y si el agente entra (§ 4.10 de `PROTOCOLO-DESARROLLO`).

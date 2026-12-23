@@ -76,7 +76,7 @@ Perfil de Empresa de Google (para salir en Maps) y avisos en portales que enlace
 | `album.js` | `album-3` | La forma del álbum y todo lo que se calcula de ella (también `partesDe`, `whatsapp`, `tapa`, `alta`). Sin navegador ni Firebase |
 | `nucleo.js` | `nucleo-1` | Lo que comparten las pantallas: errores con causa, el ojo 👁, achicar y subir a Cloudinary |
 | `firebase-init.js` | `init-1` | El único contacto con el SDK de Firebase, cargado diferido |
-| `firestore.rules` | v2 | La plantilla de las reglas (UID como marcadores) |
+| `firestore.rules` | v3 | La plantilla de las reglas (UID como marcadores, con la sonda) |
 | `pruebas.mjs` | — | El banco: `node pruebas.mjs` (40 casos, sin npm ni red; ocho son de los buscadores y las páginas por espacio) |
 | `.github/workflows/pages.yml` | — | Publica en GitHub Pages en cada push a `main` |
 

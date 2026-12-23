@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // firestore.rules — Reglas de la base del paseo (proyecto «Pruebas»,
-// pruebas-db555). Versión v2 (31-oct-2026; v1 publicada el mismo día).
+// pruebas-db555). Versión v3 (23-dic-2026: la sonda; v2 del 31-oct).
 //
 // ESTO ES LA PLANTILLA, NO LO PUBLICADO. La autoridad es lo que está en la
 // consola de Firebase → Firestore → Reglas. Los dos UID van como MARCADORES
@@ -17,11 +17,17 @@
 //     puede crearse una cuenta: el álbum lo podía cambiar cualquiera.
 //   · _historial/{id}: la copia de antes de cada cambio grande. Se crea, se
 //     lee, y no se edita ni se borra nunca.
+//   · _reglas/{v}: la sonda. No tiene documentos: dice si ESTE texto está
+//     publicado. Cada cambio se vuelve a sellar, desde datos-taller:
+//     node herramientas/sonda-reglas.mjs sellar ../paseo/firestore.rules vN
 //   · Todo lo demás: cerrado (deny por defecto, sin comodín).
 // ─────────────────────────────────────────────────────────────────────────────
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ── SONDA (datos: reglas-sonda.js): dice desde afuera qué versión está publicada y si el agente entra. No hay documentos ni datos.
+    match /_reglas/{v} { allow get: if v == "v3-03dcae64" || (v == "agente" && request.auth != null && request.auth.uid == "UID-DEL-AGENTE"); }
+
 
     function esMauro()  { return request.auth != null && request.auth.uid == "TU-UID-ACA"; }
     function esAgente() { return request.auth != null && request.auth.uid == "UID-DEL-AGENTE"; }

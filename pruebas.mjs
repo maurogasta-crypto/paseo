@@ -275,6 +275,11 @@ prueba("las reglas: deny por defecto, sin comodín; get para todos, list sólo p
   assert.equal((r.match(/if true/g) || []).length, 1, "un solo «if true»: el get del álbum");
   assert.match(r, /match \/_historial\/\{id\} \{[\s\S]*?allow update, delete: if false;/);
 });
+prueba("las reglas llevan la sonda, con su versión y sin abrir nada más", () => {
+  const r = leer("firestore.rules");
+  const s = /match \/_reglas\/\{v\} \{ allow get: if v == "v[\w.]+-[0-9a-f]{8}" \|\| \(v == "agente" && request\.auth != null && request\.auth\.uid == "UID-DEL-AGENTE"\); \}/;
+  assert.match(r, s);
+});
 prueba("en las reglas los UID son marcadores: ninguno real entra al repositorio", () => {
   const r = leer("firestore.rules");
   assert.match(r, /"TU-UID-ACA"/); assert.match(r, /"UID-DEL-AGENTE"/);
