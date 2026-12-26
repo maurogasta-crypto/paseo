@@ -7,7 +7,8 @@
 <title>Administrar · Paseo Primero de Mayo</title>
 <meta name="theme-color" content="#0f172a">
 <!--
-  admin.html — El EDITOR del álbum del local. Sello: admin-2 (22-nov-2026)
+  admin.html — El EDITOR del álbum del local. Sello: admin-3 (26-dic-2026)
+  · admin-3: «Avisar algo» abajo: una observación con fotos para el chat que trabaja el Paseo, desde Timón.
   · admin-2: cada parte suma «Línea de arriba» (ubicacion) y «Área común» (comun), para la portada nueva.
   Mauro, 31-oct: «una herramienta interactiva de carga de fotos y videos para
   mostrar, exhibir el local de General Flores y sus partes para alquilar».
@@ -142,7 +143,7 @@
     </div>
   </div>
 
-  <footer><span id="sello"></span> · <a href="diagnostico.html">diagnóstico</a></footer>
+  <footer><span id="sello"></span> · <a href="diagnostico.html">diagnóstico</a> · <a href="https://maurogasta-crypto.github.io/tiempos/?observar=paseo&amp;desde=editor" target="_blank" rel="noopener">Avisar algo</a></footer>
 </div>
 
 <script type="module">
@@ -150,7 +151,7 @@ import * as A from "./album.js";
 import * as F from "./firebase-init.js";
 import { explicar, esc, subir, SELLOS } from "./nucleo.js";
 
-const VERSION = "admin-2";
+const VERSION = "admin-3";
 const $ = (id) => document.getElementById(id);
 $("sello").textContent = [VERSION, ...SELLOS(), F.VERSION].join(" · ");
 const mostrar = (id, si) => $(id).classList.toggle("oculto", !si);

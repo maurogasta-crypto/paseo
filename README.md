@@ -71,7 +71,7 @@ Perfil de Empresa de Google (para salir en Maps) y avisos en portales que enlace
 | `paginas.css` | `paginas-2` | El estilo de la portada sin lo que sólo usa ella (cabecera con foto, cifras, «dos maneras»); si cambia un color o una medida allá, cambia acá a mano |
 | `robots.txt` · `sitemap.xml` · `favicon.svg` | — | Para los buscadores: deja leer todo y nombra el sitemap (la portada y las cuatro páginas por espacio, en el dominio); el ícono de la pestaña y del resultado de Google |
 | `fachada-fondo.jpg` | — | La foto del frente que usaba de fondo la portada 2 a 7; **ya no se usa** (la portada 8 toma la fachada propuesta del álbum) |
-| `admin.html` | `admin-2` | El editor (cada parte tiene «Línea de arriba» y «Área común») |
+| `admin.html` | `admin-3` | El editor (cada parte tiene «Línea de arriba» y «Área común»; «Avisar algo» manda una observación con fotos por Timón) |
 | `diagnostico.html` | `diag-1` | Qué anda y qué no; no depende del núcleo |
 | `album.js` | `album-3` | La forma del álbum y todo lo que se calcula de ella (también `partesDe`, `whatsapp`, `tapa`, `alta`). Sin navegador ni Firebase |
 | `nucleo.js` | `nucleo-1` | Lo que comparten las pantallas: errores con causa, el ojo 👁, achicar y subir a Cloudinary |
